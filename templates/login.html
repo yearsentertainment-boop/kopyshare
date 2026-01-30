@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block register %}
+<div class="min-h-screen flex flex-col items-center justify-center py-6 px-4">
+    <div class="max-w-md w-full">
+        <a href="/"><img src="https://i.postimg.cc/8CQSdG2V/paper-airplane-send-with-dotted-lines-flat-style.png"
+                alt="logo" class='w-40 mb-8 mx-auto block' /></a>
+        <div class="p-8 rounded-2xl bg-white shadow dark:bg-gray-800">
+            <h2 class="text-center text-2xl font-bold text-gray-800 dark:text-gray-100">Sign up</h2>
+            <p class="text-gray-800 text-sm mt-8 text-center dark:text-gray-300">
+                Already have an account?
+                <a href="/login" class="text-blue-600 hover:underline ml-1 font-semibold dark:text-blue-400">
+                    Login here
+                </a>
+            </p>
+            <form method="POST" class="mt-4 space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-sm text-gray-800 dark:text-gray-300 mb-2">Full Name</label>
+                    <input name="firstName" type="text" required
+                        class="w-full text-sm px-4 py-3 rounded-md border border-gray-300 outline-blue-600 text-gray-800 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300"
+                        placeholder="Enter full name" />
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-800 dark:text-gray-300 mb-2">Email</label>
+                    <input name="email" type="email" required
+                        class="w-full text-sm px-4 py-3 rounded-md border border-gray-300 outline-blue-600 text-gray-800 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300"
+                        placeholder="Enter email" />
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-800 dark:text-gray-300 mb-2">Username</label>
+                    <input name="username" type="text" required
+                        class="w-full text-sm px-4 py-3 rounded-md border border-gray-300 outline-blue-600 text-gray-800 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300"
+                        placeholder="Choose a username" />
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-800 dark:text-gray-300 mb-2">Password</label>
+                    <input name="password" type="password" required
+                        class="w-full text-sm px-4 py-3 rounded-md border border-gray-300 outline-blue-600 text-gray-800 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300"
+                        placeholder="Enter password" />
+                </div>
+                <button type="submit"
+                    class="w-full py-3 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none dark:bg-blue-500 dark:hover:bg-blue-600">
+                    Sign up
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block homepage %}
+<!-- Welcome Text -->
+<div class="margin-top container mx-auto text-left p-4 md:p-4" style="margin-top: 45px;">
+
+    <div class="margin-top container mx-auto text-left p-4 md:p-4" style="margin-top: 10px;">
+    <h1 class="text-4xl font-bold text-gray-400 dark:text-gray-200">
+        <span class="text-red-700 dark:text-red-500">Now</span> 
+        <span class="inline-block relative">
+            <span class="text-green-700 dark:text-green-500">Kopy_Share</span>
+            <span class="absolute inset-0 bg-green-200 opacity-0 hover:opacity-50 rounded"></span> 
+        </span>
+        is around the World!
+    </h1>
+    <br>
+    <div class="w-full md:w-1/2 flex rounded-lg justify-left"> 
+    <p style="background-color: rgb(238, 235, 233); color: rgb(22, 78, 12);" >Enjoy file Sharing with *Secure Code*.</p>
+    </div>
+    
+        <div class="w-full md:w-1/2 flex rounded-lg justify-left"> 
+            <p style="background-color: rgb(255, 255, 250); color: rgb(50, 4, 4);">if u have different type files convert them to .Zip (send upto 100 mb for free at once) .</p>
+        </div>
+    </div>
+
+    
+    </div>
+
+  <div class="container mx-auto mt-4 flex justify-end" >
+    <div class="w-full max-w-md">
+        <div class="bg-green-300 dark:bg-gray-800 p-4 rounded-lg shadow-md mb-2 flex flex-col items-right justify-between h-70">
+            {% if Link %}
+                <div class="mb-4">
+                    <label class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2" for="request_code">Your Link</label>
+                    <div class="flex items-end justify-between mt-3">
+                        <input type="text" name="request_code" value="{{ Link }}" id="Link" class="shadow appearance-none border rounded w-100% py-2 px-3 text-green-350 dark:bg-green-350 dark:border-blue-900 dark:text-green-200 leading-tight focus:outline-none focus:shadow-outline">
+                        <button onclick="copyToClipboard()" style="margin-left: 10px;" class=" bg-Green-300 hover:bg-green-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Copy text</button>
+                    </div>
+                </div>
+            {% elif request_code %}
+    <div class="mb-4">
+        
+        <div class="flex space-x-2 mb-4">
+            {% for char in request_code %}
+                <div class="dark:bg-red-700 dark:border-red-600 dark:text-green-200 bg-white border border-green-300 text-gray-800 font-bold py-5 px-5 rounded text-center text-2">
+                    {{ char }}
+                </div>
+            {% endfor %}
+        </div>
+        <a href="/" class="bg-yellow-500 hover:bg-green-350 text-white font-bold py-2 px-4 rounded">
+           Send 
+        </a>
+    </div>
+    {% elif Link %}
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Your Link</label>
+            <div class="flex items-end justify-between mt-3">
+                <input type="text" value="{{ Link }}" id="Link" class="shadow appearance-none border rounded w-100% py-2 px-3 text-green-350 dark:bg-green-350 dark:border-blue-1200 dark:text-green-200 leading-tight focus:outline-none focus:shadow-outline" readonly>
+                <button onclick="copyToClipboard()" style="margin-left: 10px;" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Copy</button>
+        </div>
+        <a href="/" class="mt-4 inline-block bg-white-500 hover:bg--700 text-white font-bold py-2 px-4 rounded">
+            Upload Next File
+        </a>
+    </div>
+    {% else %}
+            <form action="/" method="POST" enctype="multipart/form-data" class="flex flex-col items-center justify-center h-full w-full">
+                    <div id="upload-section" class="flex flex-col items-end justify-end text-center">
+                        <label for="file" class="cursor-pointer flex flex-col items-center justify-center">
+                            <div class="flex justify-center">  
+                                <span class="text-lg font-bold text-white bg-green-500 hover:bg-green-600 p-2 rounded-lg inline-flex items-center justify-center" title="Upload Files">
+                                    Send
+                                </span>
+                            </div>
+                            <div class="text-8xl text-gree-900 flex items-center h-23">+</div>
+                            <input type="file" name="file" id="file" class="hidden" multiple> 
+                        </label>
+                    </div>
+
+                    <div id="file-info-section" class="hidden flex flex-col items-center text-center">
+                        <span id="file-name" class="text-lg font-bold text-gray-700 dark:text-gray-200 mb-4"></span>
+                        <div id="file-details"></div> 
+                        <div class="flex gap-4">
+                            <button type="submit" name="request_code" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                                Get Code
+                            </button>
+                            {% if user.is_authenticated %}
+                                <button type="submit" name="request_link" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                                    Get Link
+                                </button>
+                                <a href="/download" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                                    Email
+                                </a>
+                            {% else %}
+                                <button disabled class="bg-gray-300 cursor-not-allowed opacity-70 text-gray-600 font-bold py-2 px-4 rounded focus:outline-none focus:ring-2 focus:ring-gray-500">
+                                    Get Link
+                                </button>
+                                <button disabled class="bg-gray-300 cursor-not-allowed opacity-70 text-gray-600 font-bold py-2 px-4 rounded focus:outline-none focus:focus:ring-2 focus:ring-gray-500">
+                                    Email
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </form>
+            {% endif %}
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-900 p-6 rounded border border-gray-200 dark:border-gray-700 shadow-sm">
+            <form action="/" method="GET">
+                 
+                <div class="mb-4">
+                    <!-- Label for request code input -->
+                    <label class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2" for="request_code">
+                         
+                    </label>
+                    <!-- Input field for request code -->
+                    <input type="text" name="request_code" placeholder="Enter secure code" id="request_code" 
+                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 dark:bg-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:shadow-outline">
+                </div>
+                <!-- Submit button to trigger form submission -->
+                <div class="flex items-center justify-center"> 
+                    <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-3 rounded text-sm focus:outline-none focus:shadow-outline">
+                        Receive
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+
+ 
+    document.getElementById('file').addEventListener('change', function () {
+        const fileNameElement = document.getElementById('file-name');
+        const uploadSection = document.getElementById('upload-section');
+        const fileInfoSection = document.getElementById('file-info-section');
+        if (this.files.length > 0) {
+            const fileName = this.files[0].name;
+            fileNameElement.textContent = fileName;
+            uploadSection.classList.add('hidden');
+            fileInfoSection.classList.remove('hidden');
+        } else {
+            uploadSection.classList.remove('hidden');
+            fileInfoSection.classList.add('hidden');
+        }
+    });
+
+    function copyToClipboard() {
+        // Get the text field
+        var copyText = document.getElementById("Link");
+
+        // Select the text field
+        copyText.select();
+        copyText.setSelectionRange(0, 99999); // For mobile devices
+
+        // Copy the text inside the text field
+        navigator.clipboard.writeText(copyText.value);
+
+        // Alert the copied text
+        alert("Copied the text: " + copyText.value);
+    }
+
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block homepage %}
+
+<div class="margin-top container mx-auto text-left p-4 md:p-4" style="margin-top: 70px;">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-1">
+        <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md 
+                    dark:shadow-[0_4px_6px_-1px_rgba(0,128,0,0.25)] 
+                    transform hover:scale-105 transition duration-300 ease-in-out 
+                    flex flex-col items-center text-center">
+            <svg class="w-16 h-16 text-green-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 10a4 4 0 100-8 4 4 0 000 8zm0 2v7"></path>
+            </svg>
+            <h3 class="text-2xl font-semibold mb-2 text-gray-800 dark:text-gray-200">Quick File Sharing</h3>
+            <p class="text-gray-700 dark:text-gray-400">
+                Share files with others in just a few clicks, without any complicated setups.
+            </p>
+        </div>
+        <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md 
+                    dark:shadow-[0_4px_6px_-1px_rgba(0,128,0,0.25)] 
+                    transform hover:scale-105 transition duration-300 ease-in-out 
+                    flex flex-col items-center text-center">
+            <svg class="w-16 h-16 text-green-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 12v3m0 0v3m-4-3h8"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12V5a2 2 0 012-2h10a2 2 0 012 2v7"></path>
+            </svg>
+            <h3 class="text-2xl font-semibold mb-2 text-gray-800 dark:text-gray-200">Flexible Sharing Options</h3>
+            <p class="text-gray-700 dark:text-gray-400">
+                Share files securely with a unique key or create direct links or send files via email for easy distribution.
+            </p>
+        </div>
+        <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md 
+                    dark:shadow-[0_4px_6px_-1px_rgba(0,128,0,0.25)] 
+                    transform hover:scale-105 transition duration-300 ease-in-out
+                    flex flex-col items-center text-center">
+            <svg class="w-16 h-16 text-green-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12h2a2 2 0 002-2v-3a2 2 0 00-2-2h-2M9 12H7a2 2 0 01-2-2V7a2 2 0 012-2h2m3 0h-2a2 2 0 00-2 2v5a2 2 0 002 2h2m0 0v5m-2-5h2"></path>
+            </svg>
+            <h3 class="text-2xl font-semibold mb-2 text-gray-800 dark:text-gray-200">User Authentication</h3>
+            <p class="text-gray-700 dark:text-gray-400">
+                Register and log in for access to advanced features.
+            </p>
+        </div>
+        <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md 
+                    dark:shadow-[0_4px_6px_-1px_rgba(0,128,0,0.25)]
+                    transform hover:scale-105 transition duration-300 ease-in-out 
+                    flex flex-col items-center text-center">
+            <svg class="w-16 h-16 text-green-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12h2a2 2 0 002-2v-3a2 2 0 00-2-2h-2M9 12H7a2 2 0 01-2-2V7a2 2 0 012-2h2m3 0h-2a2 2 0 00-2 2v5a2 2 0 002 2h2m0 0v5m-2-5h2"></path>
+            </svg>
+            <h3 class="text-2xl font-semibold mb-2 text-gray-800 dark:text-gray-200">User-Friendly Interface</h3>
+            <p class="text-gray-700 dark:text-gray-400">
+                Our minimalist design ensures a smooth and intuitive user experience.
+            </p>
+        </div>
+    </div>
+</div>
+
+</div> 
+<style>
+    /* Add this CSS within your <style> tags or in your external CSS file */
+    .always-hover {
+        animation: hover-effect 5s infinite; /* Adjust duration as needed */
+    }
+    
+    @keyframes hover-effect {
+        15% { transform: scale(1); } 
+        50% { transform: scale(1.05); } 
+        100% { transform: scale(1); } 
+    }
+    </style>
+
+{% endblock %}
